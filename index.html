@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta name="color-scheme" content="light dark">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQAAAAEAAgMAAAAhHED1AAAADFBMVEVmmTOZZjP///8AAADKhICzAAAASklEQVR4Ae3MQQHAIAwAsZmcyZos/5MAiYB8VQAAAAATGxMbAoFAIBAIBAKBQHB/IBAI6o+q9wKBQCAQCAQCgUAgEAgEAAAAAHEA7hVFABcShoIAAAAASUVORK5CYII=">
+        <title>Cool alarm</title>
+        <style>
+            .time_enter input {
+                width: 4em;
+            }
+            #stop_alarm {
+                background-color: darkred;
+                width: 14em;
+                height: 3em;
+                font-size: 3em;
+                font-weight: bold;
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+            }
+        </style>
+    </head>
+    <body>
+        <audio id="audio" controls loop src="data:audio/opus;base64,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"></audio>
+        <br />
+        <span id="countdown">00:00</span><br />
+        <span class="time_enter" style="font-size: 0;">
+            <input type="text" id="inp_hours" style="font-size: initial;">
+            <span  style="font-size: initial;">:</span>
+            <input type="text" id="inp_minutes" style="font-size: initial;">
+            <span  style="font-size: initial;">:</span>
+            <input type="text" id="inp_seconds" style="font-size: initial;">
+        </span>
+        <br />
+        <button id="reset_timer">Start</button>
+        <button id="stop_timer">Pause</button>
+        <button id="continue_timer">Continue</button>
+        <button id="stop_alarm" style="display: none;">Stop</button>
+        <script>
+            var interval;
+            var timer;
+
+            function updateCountdown() {
+                var minutes;
+                var hours;
+                minutes = String(Math.max(parseInt(timer / 60, 10), 0)).padStart(2, "0");
+                hours = String(Math.max(parseInt(timer % 60, 10), 0)).padStart(2, "0");
+                countdown.textContent = minutes + ":" + hours;
+                document.title = "Alarm " + countdown.textContent;
+            };
+
+            function setTimer() {
+                clearInterval(interval);
+                interval = setInterval(() => {
+                    timer -= 1;
+                    updateCountdown();
+                    document.title = "Alarm " + countdown.textContent;
+                    if (timer <= 0) {
+                        audio.play();
+                        stop_alarm.style.display = "unset";
+                        clearInterval(interval);
+                    };
+                }, 1000);
+            };
+
+            continue_timer.addEventListener("click", function (e) {
+                setTimer();
+            });
+
+            reset_timer.addEventListener("click", function (e) {
+                stop_alarm.style.display = "none";
+                timer = inp_hours.value * 60 * 60
+                    + inp_minutes.value * 60
+                    + inp_seconds.value;
+                updateCountdown();
+                setTimer();
+            });
+
+            stop_alarm.addEventListener("click", function (e) {
+                document.title = "Alarm";
+                updateCountdown();
+                audio.pause();
+                clearInterval(interval);
+                stop_alarm.style.display = "none";
+            });
+
+            stop_timer.addEventListener("click", function (e) {
+                document.title = "Alarm stopped";
+                updateCountdown();
+                audio.pause();
+                clearInterval(interval);
+                stop_alarm.style.display = "none";
+            });
+        </script>
+    </body>
+</html>
